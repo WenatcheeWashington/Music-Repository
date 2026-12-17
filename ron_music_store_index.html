@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ron Thuleen Music Store</title>
+<style>
+body{margin:0;font-family:Georgia,serif;background:#1b1a17;color:#f1ead8}
+header{padding:2rem 1rem;text-align:center;background:#2a2620;border-bottom:2px solid #b8893b}
+h1{margin:0;color:#e0b45c}
+header p{margin:.5rem 0 0;color:#cfc6b0}
+main{max-width:800px;margin:2rem auto;padding:0 1rem}
+.song{background:#2a2620;border:1px solid #3d372d;border-radius:8px;padding:1rem;margin-bottom:1rem}
+.song h2{margin:0 0 .5rem;font-size:1.2rem}
+audio{width:100%}
+footer{text-align:center;padding:2rem;color:#8d8570}
+a{color:#e0b45c}
+</style>
+</head>
+<body>
+<header>
+<h1>Ron Thuleen Music Store</h1>
+<p>Songs by Ron Thuleen &mdash; <a href="Index.html.txt">back to main site</a></p>
+</header>
+<main id="songs"></main>
+<footer>&copy; Ron Thuleen. All rights reserved.</footer>
+<script>
+const songs = [
+  ["Where You Once Stood", "where-you-once-stood.mp3"],
+  ["Angels and Whiskey", "angels-and-whiskey.mp3"],
+  ["Working Man's Hands", "working-mans-hands.mp3"],
+  ["Still Time", "still-time.mp3"],
+  ["Ride Your Ride", "ride-your-ride.mp3"],
+  ["Bayou Life", "bayou-life.mp3"],
+  ["Eight Seconds", "eight-seconds.mp3"]
+];
+const root = document.getElementById("songs");
+songs.forEach(([title, file]) => {
+  const div = document.createElement("div");
+  div.className = "song";
+  const h = document.createElement("h2");
+  h.textContent = title;
+  const a = document.createElement("audio");
+  a.controls = true;
+  a.preload = "none";
+  a.src = "assets/music/" + file;
+  div.append(h, a);
+  root.appendChild(div);
+});
+</script>
+</body>
+</html>
