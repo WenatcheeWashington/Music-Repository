@@ -5,54 +5,117 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ron Thuleen | Music Store</title>
 <style>
-body{margin:0;font-family:Georgia,serif;background:#1b1a17;color:#f1ead8}
-header{padding:2rem 1rem;text-align:center;background:#2a2620;border-bottom:2px solid #b8893b}
-h1{margin:0;color:#e0b45c}
-header p{margin:.5rem 0 0;color:#cfc6b0}
-main{max-width:800px;margin:2rem auto;padding:0 1rem}
-.song{background:#2a2620;border:1px solid #3d372d;border-radius:8px;padding:1rem;margin-bottom:1rem}
-.song h2{margin:0 0 .5rem;font-size:1.2rem}
-audio{width:100%}
-footer{text-align:center;padding:2rem;color:#8d8570}
-a{color:#e0b45c}
+:root{--bg:#1b1a17;--panel:#2a2620;--line:#3d372d;--gold:#e0b45c;--text:#f1ead8;--muted:#b9b09a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Georgia,serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:inherit}
+nav{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.5rem;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+nav .brand{font-weight:bold;color:var(--gold);text-decoration:none;letter-spacing:.05em}
+nav .links a{margin-left:1.25rem;text-decoration:none;color:var(--muted)}
+nav .links a:hover{color:var(--gold)}
+section{max-width:960px;margin:0 auto;padding:3rem 1.5rem}
+.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:.15em;font-size:.8rem}
+h1{font-size:2.8rem;margin:.5rem 0}
+h2{font-size:1.8rem;margin:.25rem 0 1.25rem}
+h3{margin:.25rem 0}
+.btn{display:inline-block;padding:.7rem 1.4rem;border:1px solid var(--gold);color:var(--gold);text-decoration:none;border-radius:4px}
+.btn:hover{background:var(--gold);color:var(--bg)}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:2rem;align-items:center}
+.cover{aspect-ratio:1;background:linear-gradient(135deg,#4a3a1e,#1f1a10);border:1px solid var(--gold);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1rem}
+.cover .note{font-size:2.5rem;color:var(--gold)}
+.cover strong{font-size:1.5rem;display:block}
+.cover small{letter-spacing:.3em;color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:1.25rem;margin-bottom:1rem}
+.label{color:var(--gold);font-size:.8rem;text-transform:uppercase;letter-spacing:.1em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem}
+.price{color:var(--muted);margin:.75rem 0}
+button{font:inherit;padding:.6rem 1rem;border-radius:4px;border:1px solid var(--line);background:#1f1c17;color:var(--muted);cursor:not-allowed}
+audio{width:100%;margin-top:.5rem}
+.note-box{color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padding-top:1rem;margin-top:1.5rem}
+footer{text-align:center;padding:2rem;color:var(--muted)}
+@media(max-width:700px){.hero{grid-template-columns:1fr}h1{font-size:2.1rem}}
 </style>
 </head>
 <body>
-<header>
-<h1>Ron Thuleen Music Store</h1>
-<p>Songs by Ron Thuleen</p>
-</header>
-<main id="songs"></main>
+<nav>
+<a class="brand" href="#top">Ron Thuleen Music</a>
+<div class="links">
+<a href="#albums">Album</a><a href="#songs">Songs</a><a href="#how">How downloads work</a>
+</div>
+</nav>
+
+<section id="top" class="hero">
+<div>
+<div class="eyebrow">Independent country &amp; Americana</div>
+<h1>Songs with a story to tell.</h1>
+<p>Original music by Ron Thuleen. Listen to available previews, choose a song or album, and keep the music you buy.</p>
+<a class="btn" href="#albums">Explore the album</a>
+</div>
+<div class="cover" aria-hidden="true">
+<div class="note">&#9834;</div>
+<strong>Angels<br>and Whiskey</strong>
+<small>RON THULEEN</small>
+</div>
+</section>
+
+<section id="albums">
+<div class="eyebrow">Featured release</div>
+<h2>Album download</h2>
+<div class="card">
+<div class="label">Full album</div>
+<h3>Angels and Whiskey</h3>
+<p>A collection of original country and Americana songs.</p>
+<div class="price">Set album price &middot; Coming soon</div>
+<button disabled>Buy &amp; Download</button>
+</div>
+</section>
+
+<section id="songs">
+<div class="eyebrow">Individual downloads</div>
+<h2>Choose a song</h2>
+<div class="grid" id="song-grid"></div>
+</section>
+
+<section id="how">
+<h2>How your download works</h2>
+<p>Choose Buy &amp; Download. You will complete payment using our trusted checkout partner and receive access to your music from that service after payment. Audio previews, where available, are for listening only.</p>
+<p class="note-box">Store setup is in progress. Purchase buttons become available after checkout links are configured. No payments are collected on this page.</p>
+</section>
+
 <footer>&copy; Ron Thuleen. All rights reserved.</footer>
+
 <script>
 const songs = [
   ["Angels and Whiskey", "angels-and-whiskey.mp3"],
-  ["What Might Have Been", "what-might-have-been.mp3"],
-  ["Eight Seconds", "eight-seconds.mp3"],
-  ["One More Barstool", "one-more-barstool.mp3"],
-  ["Still Time (M)", "still-time-m.mp3"],
   ["Where You Once Stood", "where-you-once-stood.mp3"],
-  ["Bayou Life", "bayou-life.mp3"],
-  ["New Start", "new-start.mp3"],
-  ["Dusty Tailgate", "dusty-tailgate.mp3"],
-  ["Ride Your Ride", "ride-your-ride.mp3"],
-  ["Joined At The Heart", "joined-at-the-heart.mp3"],
-  ["Still Time (F)", "still-time-f.mp3"],
-  ["Whats In Your Heart", "whats-in-your-heart.mp3"],
-  ["Working Man's Hands", "working-mans-hands.mp3"]
+  ["Working Man\u2019s Hands", "working-mans-hands.mp3"],
+  ["Still Time", "still-time-m.mp3"]
 ];
-const root = document.getElementById("songs");
+const grid = document.getElementById("song-grid");
 songs.forEach(([title, file]) => {
-  const div = document.createElement("div");
-  div.className = "song";
-  const h = document.createElement("h2");
+  const card = document.createElement("div");
+  card.className = "card";
+  const label = document.createElement("div");
+  label.className = "label";
+  label.textContent = "Digital single";
+  const h = document.createElement("h3");
   h.textContent = title;
-  const a = document.createElement("audio");
-  a.controls = true;
-  a.preload = "none";
-  a.src = "assets/music/" + file;
-  div.append(h, a);
-  root.appendChild(div);
+  const p = document.createElement("p");
+  p.textContent = "Single song download.";
+  const price = document.createElement("div");
+  price.className = "price";
+  price.textContent = "Set price \u00b7 Coming soon";
+  const audio = document.createElement("audio");
+  audio.controls = true;
+  audio.preload = "none";
+  audio.src = "assets/music/" + file;
+  const btn = document.createElement("button");
+  btn.disabled = true;
+  btn.textContent = "Buy & Download";
+  btn.style.marginTop = ".75rem";
+  card.append(label, h, p, price, audio, btn);
+  grid.appendChild(card);
 });
 </script>
 </body>
