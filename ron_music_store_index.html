@@ -39,7 +39,7 @@ footer{text-align:center;padding:2rem;color:var(--muted)}
 <nav>
 <a class="brand" href="#top">Ron Thuleen Music</a>
 <div class="links">
-<a href="#albums">Album</a><a href="#songs">Songs</a><a href="#how">How downloads work</a>
+<a href="#albums">Album</a><a href="#how">How downloads work</a>
 </div>
 </nav>
 
@@ -67,12 +67,6 @@ footer{text-align:center;padding:2rem;color:var(--muted)}
 </div>
 </section>
 
-<section id="songs">
-<div class="eyebrow">Individual downloads</div>
-<h2>Choose a song</h2>
-<div class="grid" id="song-grid"></div>
-</section>
-
 <section id="how">
 <h2>How your download works</h2>
 <p>Choose Buy &amp; Download. You will complete payment using our trusted checkout partner and receive access to your music from that service after payment. <span style="color:red">Audio previews, where available, are for listening only.</span></p>
@@ -81,45 +75,5 @@ footer{text-align:center;padding:2rem;color:var(--muted)}
 
 <footer>&copy; Ron Thuleen. All rights reserved.</footer>
 
-<script>
-const songs = [
-  ["Angels and Whiskey", "angels-and-whiskey.mp3"],
-  ["What Might Have Been", "what-might-have-been.mp3"],
-  ["Eight Seconds", "eight-seconds.mp3"],
-  ["One More Barstool", "one-more-barstool.mp3"],
-  ["Still Time (M)", "still-time-m.mp3"],
-  ["Where You Once Stood", "where-you-once-stood.mp3"],
-  ["Bayou Life", "bayou-life.mp3"],
-  ["New Start", "new-start.mp3"],
-  ["Dusty Tailgate", "dusty-tailgate.mp3"],
-  ["Ride Your Ride", "ride-your-ride.mp3"],
-  ["Joined At The Heart", "joined-at-the-heart.mp3"],
-  ["Still Time (F)", "still-time-f.mp3"],
-  ["Whats In Your Heart", "whats-in-your-heart.mp3"],
-  ["Working Man\u2019s Hands", "working-mans-hands.mp3"]
-];
-const grid = document.getElementById("song-grid");
-songs.forEach(([title, file]) => {
-  const card = document.createElement("div");
-  card.className = "card";
-  const h = document.createElement("h3");
-  h.textContent = title;
-  const p = document.createElement("p");
-  p.textContent = "Single song download.";
-  const price = document.createElement("div");
-  price.className = "price";
-  price.textContent = "Set price $1.50";
-  const audio = document.createElement("audio");
-  audio.controls = true;
-  audio.preload = "none";
-  audio.src = "assets/music/" + file;
-  const btn = document.createElement("button");
-  btn.disabled = true;
-  btn.textContent = "Buy & Download";
-  btn.style.marginTop = ".75rem";
-  card.append(h, p, price, audio, btn);
-  grid.appendChild(card);
-});
-</script>
 </body>
 </html>
