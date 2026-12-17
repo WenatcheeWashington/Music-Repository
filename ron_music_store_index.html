@@ -102,9 +102,6 @@ const grid = document.getElementById("song-grid");
 songs.forEach(([title, file]) => {
   const card = document.createElement("div");
   card.className = "card";
-  const label = document.createElement("div");
-  label.className = "label";
-  label.textContent = "Digital single";
   const h = document.createElement("h3");
   h.textContent = title;
   const p = document.createElement("p");
@@ -120,7 +117,7 @@ songs.forEach(([title, file]) => {
   btn.disabled = true;
   btn.textContent = "Buy & Download";
   btn.style.marginTop = ".75rem";
-  card.append(label, h, p, price, audio, btn);
+  card.append(h, p, price, audio, btn);
   grid.appendChild(card);
 });
 </script>
