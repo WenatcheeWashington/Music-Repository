@@ -51,17 +51,6 @@ songs.forEach(([title, file]) => {
   a.controls = true;
   a.preload = "none";
   a.src = "assets/music/" + file;
-  // Preview only: stop at 1/4 of the song and block seeking past it
-  a.addEventListener("timeupdate", () => {
-    const limit = a.duration / 4;
-    if (a.duration && a.currentTime >= limit) {
-      a.pause();
-      a.currentTime = 0;
-    }
-  });
-  a.addEventListener("seeking", () => {
-    if (a.duration && a.currentTime > a.duration / 4) a.currentTime = 0;
-  });
   div.append(h, a);
   root.appendChild(div);
 });
